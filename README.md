@@ -23,12 +23,33 @@ gh run download "$(gh run list -R jstanbri/retro -w build -b main -s success -L 
 
 ## Sideload
 
-1. Copy `retro.apk` to the phone (USB, or send it to yourself).
-2. Open it in the phone's file manager and allow the install.
+1. On the phone, turn on **Settings → System → Untrusted software → Allow
+   untrusted software**. Without it the install is refused.
+2. Copy `retro.apk` to the phone (USB or SD card) and open it in the file manager.
 3. Open **Retro**, press every key, run both tests, then choose **Share report**
    or **Copy report**. Use Back twice to exit.
 
-These steps have not been tried on a real handset yet.
+## Measured on a Callback 8020
+
+From Retro 0.1.0 on a real handset, 21 December 2026:
+
+| | |
+|---|---|
+| Android (AppSupport) | 15, API 35 |
+| ABI | arm64-v8a only |
+| Screen | 480x640 px, 240 dpi (320x427 dp) |
+| Reported input | qwerty keyboard, d-pad, touchscreen |
+| microG | Play Services package 0.3.17.252432, Play Store package 0.3.17.40226 |
+| HTTPS request | HTTP 200 |
+
+| Key | Key code | Scan code |
+|---|---|---|
+| Up | `DPAD_UP` (19) | 103 |
+| Down | `DPAD_DOWN` (20) | 108 |
+| Centre | `DPAD_CENTER` (23) | 353 |
+
+Not yet tested: left, right, number and soft keys, T9 entry, and what appears
+when the app opens a web page.
 
 ## Signing
 
