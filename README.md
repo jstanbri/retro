@@ -48,8 +48,10 @@ From Retro 0.1.0 on a real handset, 21 December 2026:
 | Down | `DPAD_DOWN` (20) | 108 |
 | Centre | `DPAD_CENTER` (23) | 353 |
 
-Not yet tested: left, right, number and soft keys, T9 entry, and what appears
-when the app opens a web page.
+**Open web page** showed `https://example.com/` with no issues (0.1.0). From
+0.1.1 the app uses `https://purposebridge.zapto.org/`.
+
+Not yet tested: left, right, number and soft keys, and T9 entry.
 
 ## Signing
 

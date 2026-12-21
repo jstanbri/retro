@@ -34,7 +34,7 @@ import java.util.Locale;
 /** A diagnostic screen: what is this device, and what do its keys send? */
 public class MainActivity extends Activity {
 
-    private static final String TEST_URL = "https://example.com/";
+    private static final String TEST_URL = "https://purposebridge.zapto.org/";
     private static final int KEY_LOG_SIZE = 30;
     private static final long EXIT_WINDOW_MS = 2000;
 
