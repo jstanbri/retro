@@ -1,0 +1,37 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'uk.purposebridge.retro'
+    compileSdk 35
+
+    defaultConfig {
+        applicationId 'uk.purposebridge.retro'
+        // Low on purpose: the AppSupport API level on the Callback 8020 is unknown.
+        minSdk 23
+        targetSdk 30
+        versionCode 1
+        versionName '0.1.0'
+        resValue 'string', 'version', versionName
+    }
+
+    // A stable key lets a new build install over the old one. CI supplies it;
+    // without it the default per-machine debug key is used.
+    def keystore = System.getenv('RETRO_KEYSTORE')
+    if (keystore) {
+        signingConfigs {
+            debug {
+                storeFile file(keystore)
+                storePassword System.getenv('RETRO_KEYSTORE_PASSWORD')
+                keyAlias 'retro'
+                keyPassword System.getenv('RETRO_KEYSTORE_PASSWORD')
+            }
+        }
+    }
+
+    lint {
+        // The old targetSdk is deliberate for a sideloaded test app.
+        disable 'ExpiredTargetSdkVersion', 'OldTargetApi'
+    }
+}
