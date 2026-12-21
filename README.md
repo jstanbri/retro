@@ -58,3 +58,7 @@ Not yet tested: left, right, number and soft keys, and T9 entry.
 CI signs with the key held in the repository secrets `RETRO_KEYSTORE_BASE64` and
 `RETRO_KEYSTORE_PASSWORD`, so a newer build installs over an older one. It is a
 test key, not a release key.
+
+## Licence
+
+[MIT](LICENSE)
