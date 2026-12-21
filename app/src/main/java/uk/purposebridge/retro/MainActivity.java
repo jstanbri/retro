@@ -9,6 +9,8 @@ import android.content.pm.PackageManager;
 import android.content.res.Configuration;
 import android.graphics.Color;
 import android.graphics.Typeface;
+import android.graphics.drawable.GradientDrawable;
+import android.graphics.drawable.StateListDrawable;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
@@ -121,8 +123,24 @@ public class MainActivity extends Activity {
         view.setText(label);
         view.setAllCaps(false);
         view.setOnClickListener((View v) -> action.run());
+        view.setBackground(buttonBackground());
         parent.addView(view);
         return view;
+    }
+
+    /** The stock focus highlight is too faint to navigate by with a keypad. */
+    private StateListDrawable buttonBackground() {
+        float density = getResources().getDisplayMetrics().density;
+        GradientDrawable focused = new GradientDrawable();
+        focused.setColor(Color.rgb(0x1E, 0x5C, 0x30));
+        focused.setStroke(Math.round(3 * density), Color.rgb(0x33, 0xFF, 0x66));
+        GradientDrawable normal = new GradientDrawable();
+        normal.setColor(Color.rgb(0x55, 0x55, 0x55));
+        normal.setStroke(Math.round(3 * density), Color.TRANSPARENT);
+        StateListDrawable states = new StateListDrawable();
+        states.addState(new int[] {android.R.attr.state_focused}, focused);
+        states.addState(new int[] {}, normal);
+        return states;
     }
 
     private String describeDevice() {
